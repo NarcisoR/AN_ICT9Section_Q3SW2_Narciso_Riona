@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3 Seatwork 2</title>
+    <style>
+    
+        body {
+            color: white;
+            background-image: url('ProductFinderBG.jpg'); 
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #212244;
+            padding: 10px 20px;
+        }
+
+        .navbar-left a {
+            color: white;
+            margin-right: 20px;
+            font-size: 20px;
+        }
+
+        .navbar-left a:hover {
+            color: #e8b7ca;
+        }
+
+        .navbar-title {
+            color: white;
+            font-size: 25px;
+        }
+
+        .navbar-right .search-input {
+            padding: 5px;
+            font-size: 15px;
+            border-radius: 15px;
+        }
+
+        .search-btn:hover {
+           background-color: #994f69;
+           color: white;
+        }
+
+        .description {
+            text-align: center;
+            background-color: #2a2b4dcc;
+            padding: 25px;
+            font-size: 25px;
+            border-radius: 20px;
+            border: #212244 dashed 4px;
+            max-width: 1200px;
+            margin: 25px auto; 
+        }
+
+        .info-container {
+            display: flex;
+            justify-content: center; 
+            gap: 20px; 
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 50px auto; 
+        }
+
+        .info-box {
+            flex: 1;                
+            background: rgba(0, 0, 0, 0.644);
+            padding: 20px;
+            border-radius: 15px;
+            border: 4px solid #e8b7ca;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn-brand {
+            margin: 5px 2px;
+        }
+
+        .btn-info {
+            width: 100%;
+            margin-top: auto; 
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        #budgetInput {
+            text-align: center;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="index.html">Shop</a>
+            <a href="index.html">Locate</a>
+        </div>
+
+        <h1 class="navbar-title">Product Locator</h1>
+
+        <div class="navbar-right">
+            <input type="text" placeholder="Search" class="search-input">
+            <button class="search-btn">Search</button>
+        </div>
+    </nav>
+
+    <div class="description">
+        <h1>Welcome to the Product Locator!</h1>
+        <p>Find Fashion nearby on a budget!</p>
+        <div class="productsearch2">
+            <input type="number" id="budgetInput" placeholder="Enter budget...">
+        </div>
+    </div>
+
+    <div class="info-container">
+        <div class="info-box">
+            <h3>Brand & Discounts</h3>
+            <p><small>Recommended Brands:</small></p>
+            <div>
+                <button class="btn btn-brand">Uniqlo</button>
+                <button class="btn btn-brand">GU</button>
+                <button class="btn btn-brand">H&M</button>
+            </div>
+            <hr style="width: 100%; border: 0; border-top: 1px solid #e8b7ca; margin: 15px 0;">
+            <p>You are eligible for: <br> <span id="result-display">0.00</span></p>
+            <button class="btn btn-info" onclick="calculateDiscount()">Check Eligibility</button>
+        </div>
+
+        <div class="info-box">
+            <h3>Store Location</h3>
+            <p><small>Cyberzone, SM City Fairview Main Building</small></p>
+            <p><small>SM City North EDSA Annex, Quezon City</small></p>
+            <a href="index.html" target="_blank" style="color: #e8b7ca;">Visit Reference Site</a>
+        </div>
+    </div>
+
+    <script>
+        function calculateDiscount() {
+            let budget = document.getElementById('budgetInput').value;
+            let display = document.getElementById('result-display');
+
+            if (budget >= 50000) {
+                let discount = budget * 0.10; 
+                display.innerHTML = "PHP " + discount.toLocaleString() + " Off!";
+            } else if (budget > 0 && budget < 50000) {
+                display.innerHTML = "Standard Promo";
+            } else {
+                alert("Please enter a valid budget amount!");
+            }
+        }
+    </script>
+</body>
+</html>
